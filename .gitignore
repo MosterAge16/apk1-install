@@ -1,0 +1,15 @@
+# 签名密钥库 —— 绝不能入库：泄露后任何人都能签出可覆盖安装的恶意版本
+release.jks
+*.jks
+*.idsig
+
+# 构建产物
+build/
+dist/
+
+# 构建时由 tools/IconGen.java 生成的图标
+res/mipmap-mdpi/
+res/mipmap-hdpi/
+res/mipmap-xhdpi/
+res/mipmap-xxhdpi/
+res/mipmap-xxxhdpi/

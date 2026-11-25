@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK.1 安装器</string>
+    <string name="hint">QQ / 微信接收的 APK 会被改名成「xxx.apk.1」，系统无法直接安装。\n\n在文件预览里选「用其他应用打开」，或把文件分享到本应用，也可以点下面按钮手动选择文件。</string>
+    <string name="no_file">未选择文件</string>
+    <string name="pick">选择 .apk.1 文件</string>
+    <string name="install">安 装</string>
+    <string name="footer">本应用无任何网络权限，文件仅在本机处理。</string>
+</resources>

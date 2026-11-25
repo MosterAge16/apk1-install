@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 不用平台 ActionBar：targetSdk 35 在 Android 15+ 强制 edge-to-edge 后
+         平台 ActionBar 会变成覆盖层，内容从它底下穿过（文字被遮住）。
+         改为布局内自绘标题栏，根布局 fitsSystemWindows 避让状态栏。 -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/primaryDark</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+</resources>
