@@ -153,6 +153,7 @@ public class MainActivity extends Activity {
     private Intent pickIntent() {
         Intent it = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         it.setType("*/*"); // .apk.1 没有 MIME，必须选所有文件
+        it.addCategory(Intent.CATEGORY_OPENABLE); // 排除不可打开的虚拟文档
         return it;
     }
 
@@ -196,6 +197,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+                            if (isFinishing() || isDestroyed()) return; // 界面已退出
                             setPending(done, len);
                             setStatus("准备完成，点「安 装」唤起系统安装器");
                         }
@@ -208,6 +210,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+                            if (isFinishing() || isDestroyed()) return; // 界面已退出
                             setStatus("❌ " + msg);
                         }
                     });
@@ -239,14 +242,16 @@ public class MainActivity extends Activity {
                 long now = System.currentTimeMillis();
                 if (now - lastUi > 300) {
                     lastUi = now;
-                    final String msg = hintTotal > 0
-                            ? String.format(Locale.US, "正在读取… %d%%（%s）",
-                                    (int) (total * 100 / hintTotal),
+                    int pct = hintTotal > 0
+                            ? Math.min(100, (int) (total * 100 / hintTotal)) : -1;
+                    final String msg = pct >= 0
+                            ? String.format(Locale.US, "正在读取… %d%%（%s）", pct,
                                     Formatter.formatShortFileSize(MainActivity.this, total))
                             : "正在读取… " + Formatter.formatShortFileSize(MainActivity.this, total);
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
+                            if (isFinishing() || isDestroyed()) return; // 界面已退出
                             statusText.setText(msg);
                         }
                     });
@@ -326,6 +331,7 @@ public class MainActivity extends Activity {
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
+                if (isFinishing() || isDestroyed()) return; // 界面已退出
                 statusText.setText(msg);
             }
         });

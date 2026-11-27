@@ -28,8 +28,8 @@ echo "platform    : $PLAT"
 
 MIN=21      # Android 5.0
 TGT=35
-VCODE=2
-VNAME=1.1
+VCODE=3
+VNAME=1.2
 
 rm -rf build
 mkdir -p build/gen build/classes build/dex dist

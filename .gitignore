@@ -6,6 +6,13 @@ release.jks
 # 构建产物
 build/
 dist/
+local.properties
+
+# IDE / 系统杂项
+.idea/
+*.iml
+.vscode/
+.DS_Store
 
 # 构建时由 tools/IconGen.java 生成的图标
 res/mipmap-mdpi/
